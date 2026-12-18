@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Niche-8: robot check</title>
+<!--
+  "I'm not a robot" check for the Niche-8 app (log in, sign up, forgot password).
+  The app opens this page in its in-app browser with ?sitekey=&provider=&redirect=.
+  When the check passes, the page sends the one-time answer back to the app
+  (myptapp://captcha?token=...). Supabase then verifies it with the secret key,
+  which is kept in Supabase only. The site key in the address is public by design.
+  No data is stored by this page.
+-->
+<style>
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 18px; line-height: 1.5; color: #111111; background: #FFFFFF; }
+  main { max-width: 480px; margin: 0 auto; padding: 32px 20px; text-align: center; }
+  h1 { font-size: 1.5rem; margin: 0 0 12px; }
+  #widget { display: flex; justify-content: center; min-height: 80px; margin: 20px 0; }
+  #message { color: #555555; }
+  .error { color: #B00020 !important; font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Quick check</h1>
+  <p>Tick the box to show you are not a robot. You will go straight back to the app.</p>
+  <div id="widget"></div>
+  <p id="message" role="status">Loading the check…</p>
+</main>
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var siteKey = params.get('sitekey') || '';
+  var provider = params.get('provider') === 'hcaptcha' ? 'hcaptcha' : 'turnstile';
+  var redirect = params.get('redirect') || '';
+  var message = document.getElementById('message');
+
+  function fail(text) {
+    message.textContent = text;
+    message.className = 'error';
+  }
+
+  // Only send answers back to this app (never to a website).
+  if (!/^[A-Za-z0-9_-]{10,100}$/.test(siteKey) || !/^(myptapp|exp):\/\/[^\s<>"']*$/.test(redirect)) {
+    fail('This link is not valid. Go back to the app and try again.');
+    return;
+  }
+
+  function done(token) {
+    message.textContent = 'Done. Going back to the app…';
+    message.className = '';
+    var join = redirect.indexOf('?') === -1 ? '?' : '&';
+    window.location.replace(redirect + join + 'token=' + encodeURIComponent(token));
+  }
+
+  window.onCaptchaLoad = function () {
+    message.textContent = '';
+    var options = {
+      sitekey: siteKey,
+      callback: done,
+      'expired-callback': function () { fail('The check expired. Tick the box again.'); },
+      'error-callback': function () { fail('The check could not load. Check your connection and try again.'); },
+    };
+    if (provider === 'hcaptcha') window.hcaptcha.render('widget', options);
+    else window.turnstile.render('#widget', options);
+  };
+
+  var script = document.createElement('script');
+  script.src = provider === 'hcaptcha'
+    ? 'https://js.hcaptcha.com/1/api.js?onload=onCaptchaLoad&render=explicit'
+    : 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onCaptchaLoad&render=explicit';
+  script.async = true;
+  script.onerror = function () { fail('The check could not load. Check your connection and try again.'); };
+  document.head.appendChild(script);
+})();
+</script>
+</body>
+</html>
