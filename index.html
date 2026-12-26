@@ -51,7 +51,7 @@
 <main>
 <section id="privacy">
 <h2>Privacy Policy</h2>
-<p><strong>Effective date:</strong> 21 December 2026</p>
+<p><strong>Effective date:</strong> 26 December 2026</p>
 <p>This policy explains what information Niche-8 collects, why, who can see it, how long we keep it and how you can delete it. We have tried to keep it short and in plain English.</p>
 <h3 id="who-we-are">Who we are</h3>
 <p>Niche-8 is a coaching app for personal trainers (&quot;coaches&quot;) and the people they train (&quot;clients&quot;). It runs on Android and iPhone.</p>
@@ -128,7 +128,7 @@
 <li>Each coach can read up to 20 screenshots a day.</li></ul>
 <h3 id="ai-program-drafts-optional">AI program drafts (optional)</h3>
 <p>Niche-8 has an older, optional feature that drafts a fat-loss training program with Anthropic's Claude. It is switched off (archived) by default, and a coach has to turn it back on in Settings to use it.</p>
-<p>If a coach uses it, our server sends Anthropic only the client's training-related intake answers: sex, age, height, current and goal weight, activity level, training experience, training days per week, equipment, the injuries or limits note, and the calorie and protein targets. <strong>No label, name or account ID is ever sent.</strong> Every AI program is a draft that the client cannot see until the coach approves it.</p>
+<p>If a coach uses it, our server sends Anthropic only the client's training-related intake answers: sex, age, height, current and goal weight, activity level, training experience, training days per week, equipment, the injuries or limits note, and the calorie and protein targets. <strong>No label, name or account ID is ever sent.</strong> Every AI program is a draft that the client cannot see until the coach approves it. Coaches can report a problem with any AI draft from the screen that shows it.</p>
 <p>The AI key is kept only on our server, never in the app.</p>
 <h3 id="what-is-stored-on-your-phone">What is stored on your phone</h3>
 <ul>
@@ -147,6 +147,7 @@
 <li><strong>Photos:</strong> only to pick screenshots for &quot;Fill from screenshot&quot;.</li>
 <li><strong>Calendar (read only):</strong> only to copy the sessions you choose from calendars on your phone. Niche-8 never changes your calendar.</li>
 <li><strong>Notifications:</strong> for session reminders scheduled on your phone.</li>
+<li><strong>Motion sensor:</strong> used only on your phone to notice a shake, which opens &quot;Report an issue&quot;. No permission is asked and no motion data is stored or sent.</li>
 <li><strong>Health Connect (read only):</strong> steps, weight and nutrition, as described above, including reading once a day in the background if you allow it.</li></ul>
 <h3 id="how-we-use-your-information">How we use your information</h3>
 <p>We use your information only to:</p>
@@ -161,7 +162,9 @@
 <h3 id="who-we-share-it-with">Who we share it with</h3>
 <p>We share information only with these service providers, and only as needed to run the app:</p>
 <ul>
-<li><strong>Supabase</strong> stores the database, handles logins, runs our server functions and sends account emails (such as password reset links). Our database is in Singapore.</li>
+<li><strong>Supabase</strong> stores the database, handles logins, runs our server functions and creates account emails (confirm your email, change your email, password reset). Our database is in Singapore.</li>
+<li><strong>Google (Gmail)</strong> delivers those account emails, and holds the niche8.app@gmail.com inbox you write to. It receives your email address and the content of the email.</li>
+<li><strong>Google ML Kit</strong> is the barcode reader inside the Android app. Barcodes are read on your phone and the camera pictures are not sent. ML Kit sends Google technical information (such as phone model, system version, app version, an identifier for the installation and how well the scanner performed) to keep the scanner working.</li>
 <li><strong>Anthropic</strong> (Claude AI) reads screenshots for &quot;Fill from screenshot&quot;, and the optional program drafts, as described above. Anthropic is in the United States.</li>
 <li><strong>Expo</strong> (EAS) builds the app and delivers app updates. When the app opens it checks Expo's servers for a newer version, which shares standard technical information such as the app version, phone type and IP address.</li>
 <li><strong>Resend</strong> delivers crash alerts and &quot;Report an issue&quot; messages to our inbox by email. It receives only what is described under &quot;Crash reports and feedback&quot;.</li>
@@ -194,7 +197,7 @@
 <li><strong>Synced health data:</strong> until you delete it, turn off Connected apps with &quot;Delete synced data&quot;, or delete your account.</li>
 <li><strong>Screenshots:</strong> never stored.</li>
 <li><strong>Screenshot consent records and the daily screenshot count:</strong> kept with the coach's account until it is deleted.</li>
-<li><strong>Crash reports and the counts of &quot;Report an issue&quot;:</strong> 90 days, then deleted automatically. A An &quot;Report an issue&quot; email staysquot;Report an issueAn &quot;Report an issue&quot; email staysquot; email stays in our inbox until we delete it.</li>
+<li><strong>Crash reports and the counts of &quot;Report an issue&quot;:</strong> 90 days, then deleted automatically. A &quot;Report an issue&quot; email stays in our inbox until we delete it.</li>
 <li><strong>The copy of recent screens on your phone:</strong> dropped after one day, and wiped when you log out.</li>
 <li><strong>Backups:</strong> our host keeps database backups for a limited period. Deleted data may remain in a backup until that backup is overwritten.</li></ul>
 <h3 id="your-rights">Your rights</h3>
@@ -209,7 +212,7 @@
 <h3 id="children">Children</h3>
 <p>Niche-8 is not for anyone under 18 and is not aimed at children. We do not knowingly collect data from children. If we learn that a user is under 18, we delete their account.</p>
 <h3 id="changes-to-this-policy">Changes to this policy</h3>
-<p>If we change this policy, we will announce it in the app and on this page, with a new effective date, before the change takes effect. For important changes, we will tell you in the app at least 7 days before they take effect.</p>
+<p>If we change this policy, we will update this page with a new effective date. For important changes, we will also email you at least 7 days before they take effect.</p>
 <h3 id="contact-and-complaints">Contact and complaints</h3>
 <p>If you have a question or a complaint about your privacy, email us (and our Data Protection Officer) at <strong><a href="mailto:niche8.app@gmail.com">niche8.app@gmail.com</a></strong>. We will try to put things right.</p>
 <p>If you are not happy with our answer, you can complain to Singapore's Personal Data Protection Commission (PDPC) at <a href="https://www.pdpc.gov.sg">www.pdpc.gov.sg</a>. If you live in another country, you can also contact your local data protection authority.</p>
@@ -247,7 +250,7 @@
 </section>
 </main>
 <footer>
-  Niche-8 &middot; Contact and Data Protection Officer: <a href="mailto:niche8.app@gmail.com">niche8.app@gmail.com</a> &middot; Effective date: 21 December 2026
+  Niche-8 &middot; Contact and Data Protection Officer: <a href="mailto:niche8.app@gmail.com">niche8.app@gmail.com</a> &middot; Effective date: 26 December 2026
 </footer>
 </body>
 </html>
