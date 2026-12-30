@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Niche-8: email confirmed</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: system-ui, sans-serif; text-align: center; }
+  main { max-width: 22rem; padding: 2rem 1.5rem; }
+  h1 { font-size: 1.6rem; margin: 0 0 .75rem; }
+  p { line-height: 1.5; margin: 0 0 1.25rem; }
+  a { display: inline-block; padding: .85rem 1.6rem; border-radius: .6rem; background: #1f6feb; color: #fff; text-decoration: none; font-weight: 600; }
+  small { display: block; margin-top: 1.25rem; opacity: .7; line-height: 1.5; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title">Email confirmed</h1>
+  <p id="body">You can go back to the Niche-8 app now and log in.</p>
+  <a href="myptapp://confirmed">Open Niche-8</a>
+  <small>If the button does nothing, close this page and open Niche-8 yourself.</small>
+</main>
+<script>
+  // A failed link arrives with "error" in the address. Nothing is read further or sent anywhere.
+  if (/[#?&]error(_code|_description)?=/.test(location.hash + location.search)) {
+    document.title = 'Niche-8: link did not work';
+    document.getElementById('title').textContent = 'That link did not work';
+    document.getElementById('body').textContent =
+      'It may be old or already used. Open Niche-8 and try logging in. If it says your email is not confirmed, tap "Send it again".';
+  }
+  // Remove any sign-in codes from the address bar and history.
+  history.replaceState(null, '', location.pathname);
+</script>
+</body>
+</html>
